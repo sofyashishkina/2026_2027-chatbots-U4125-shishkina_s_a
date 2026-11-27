@@ -524,9 +524,9 @@ class CatalogTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("section:menu", {button.callback_data for button in buttons})
         # Telegram ограничивает callback_data 64 байтами.
         self.assertTrue(all(len(callback.encode()) <= 64 for callback in workshop_callbacks))
-        for workshop in app.WORKSHOPS:
-            with self.subTest(workshop=workshop.slug):
-                self.assertTrue((app.BASE_DIR / "assets" / "catalog" / workshop.photo).is_file())
+        catalog_dir = app.BASE_DIR / "assets" / "catalog"
+        photos = sorted(app.load_images(catalog_dir), key=lambda path: int(path.stem))
+        self.assertEqual([workshop.photo for workshop in app.WORKSHOPS], [photo.name for photo in photos])
 
     def test_every_caption_fits_telegram_limit_and_has_key_facts(self):
         for workshop in app.WORKSHOPS:
@@ -545,8 +545,8 @@ class CatalogTests(unittest.IsolatedAsyncioTestCase):
         kwargs = self.bot.send_photo.await_args.kwargs
         self.assertEqual(kwargs["photo"], photo.read_bytes())
         self.assertIn("Живопись на холсте", kwargs["caption"])
-        self.assertIn("холст 30×40 — 2600 ₽", kwargs["caption"])
-        self.assertIn("от 12 лет", kwargs["caption"])
+        self.assertIn("холст 30×40 — 3 500 ₽", kwargs["caption"])
+        self.assertIn("от 7 лет", kwargs["caption"])
         self.assert_card_buttons(kwargs["reply_markup"])
         self.bot.send_message.assert_not_awaited()
 
