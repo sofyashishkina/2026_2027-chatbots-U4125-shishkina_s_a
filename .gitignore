@@ -5,5 +5,7 @@
 data/
 logs/
 __pycache__/
+.openidea
+.idea
 *.pyc
 
