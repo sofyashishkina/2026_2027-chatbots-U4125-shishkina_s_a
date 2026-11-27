@@ -695,7 +695,7 @@ async def show_section(update: Update, context: ContextTypes.DEFAULT_TYPE, secti
         await send_text(context, chat_id, TEXT["price"])
         # Прайс показываем целиком: обе готовые карточки одним альбомом.
         photos = [await asyncio.to_thread(read_photo, ASSETS_DIR / "price" / name)
-                  for name in ("price_1.jpg", "price_2.jpg")]
+                  for name in ("price_1.jpg", "price_2.jpg", "price_3.jpg")]
         if all(photo is not None for photo in photos):
             try:
                 await call_with_retry(lambda: context.bot.send_media_group(
